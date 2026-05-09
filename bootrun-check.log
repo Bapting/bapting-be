@@ -1,0 +1,64 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.4.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :resolveMainClassName UP-TO-DATE
+
+> Task :bootRun
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.6)
+
+2026-05-09T13:23:38.268+09:00  INFO 12524 --- [bapting] [           main] com.bapting.BaptingApplication           : Starting BaptingApplication using Java 21.0.10 with PID 12524 (C:\Users\king2\IdeaProjects\Bapting\build\classes\java\main started by king2 in C:\Users\king2\IdeaProjects\Bapting)
+2026-05-09T13:23:38.273+09:00  INFO 12524 --- [bapting] [           main] com.bapting.BaptingApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-05-09T13:23:39.167+09:00  INFO 12524 --- [bapting] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-09T13:23:39.247+09:00  INFO 12524 --- [bapting] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 68 ms. Found 10 JPA repository interfaces.
+2026-05-09T13:23:39.898+09:00  INFO 12524 --- [bapting] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-05-09T13:23:39.898+09:00  INFO 12524 --- [bapting] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-09T13:23:39.898+09:00  INFO 12524 --- [bapting] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.21]
+2026-05-09T13:23:39.961+09:00  INFO 12524 --- [bapting] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1622 ms
+2026-05-09T13:23:40.350+09:00  INFO 12524 --- [bapting] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-09T13:23:40.530+09:00  INFO 12524 --- [bapting] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@2b7774d5
+2026-05-09T13:23:40.531+09:00  INFO 12524 --- [bapting] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-09T13:23:40.552+09:00  INFO 12524 --- [bapting] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5432/bapting (PostgreSQL 18.3)
+2026-05-09T13:23:40.596+09:00  INFO 12524 --- [bapting] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table "public"."flyway_schema_history" does not exist yet
+2026-05-09T13:23:40.603+09:00  INFO 12524 --- [bapting] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 2 migrations (execution time 00:00.017s)
+2026-05-09T13:23:40.603+09:00  INFO 12524 --- [bapting] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table "public"."flyway_schema_history" ...
+2026-05-09T13:23:40.697+09:00  INFO 12524 --- [bapting] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema "public": << Empty Schema >>
+2026-05-09T13:23:40.730+09:00  INFO 12524 --- [bapting] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - init schema"
+2026-05-09T13:23:40.819+09:00  INFO 12524 --- [bapting] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - seed restaurants"
+2026-05-09T13:23:40.839+09:00  INFO 12524 --- [bapting] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 2 migrations to schema "public", now at version v2 (execution time 00:00.078s)
+2026-05-09T13:23:40.966+09:00  INFO 12524 --- [bapting] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-05-09T13:23:41.018+09:00  INFO 12524 --- [bapting] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.12.Final
+2026-05-09T13:23:41.584+09:00  INFO 12524 --- [bapting] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-09T13:23:41.676+09:00  INFO 12524 --- [bapting] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/bapting]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.3
+	Default catalog/schema: bapting/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-05-09T13:23:42.768+09:00  INFO 12524 --- [bapting] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-05-09T13:23:42.815+09:00  INFO 12524 --- [bapting] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-09T13:23:42.903+09:00  INFO 12524 --- [bapting] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-09T13:23:44.208+09:00  WARN 12524 --- [bapting] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 48515a20-8697-457a-be02-6cefdcc39a96
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-05-09T13:23:44.208+09:00  INFO 12524 --- [bapting] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-05-09T13:23:44.671+09:00  INFO 12524 --- [bapting] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-05-09T13:23:44.680+09:00  INFO 12524 --- [bapting] [           main] com.bapting.BaptingApplication           : Started BaptingApplication in 6.986 seconds (process running for 7.521)
