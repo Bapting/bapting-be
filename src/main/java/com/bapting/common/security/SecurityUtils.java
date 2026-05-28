@@ -18,11 +18,11 @@ public final class SecurityUtils {
         return user.id();
     }
 
-    public static String currentUserEmail() {
+    public static String currentUserStudentId() {
         Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
         if (authentication == null || !(authentication.getPrincipal() instanceof AuthenticatedUser user)) {
             throw new ApiException(ErrorCode.UNAUTHORIZED, "Login is required.");
         }
-        return user.email();
+        return user.studentId();
     }
 }

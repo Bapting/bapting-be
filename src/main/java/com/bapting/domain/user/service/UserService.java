@@ -22,7 +22,7 @@ public class UserService {
     public MeResponse getMe(Long userId) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "User not found."));
-        return new MeResponse(user.getId(), user.getEmail(), user.getNickname());
+        return new MeResponse(user.getId(), user.getStudentId(), user.getNickname());
     }
 
     @Transactional
@@ -30,6 +30,6 @@ public class UserService {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ApiException(ErrorCode.NOT_FOUND, "User not found."));
         user.updateNickname(request.nickname());
-        return new MeResponse(user.getId(), user.getEmail(), user.getNickname());
+        return new MeResponse(user.getId(), user.getStudentId(), user.getNickname());
     }
 }

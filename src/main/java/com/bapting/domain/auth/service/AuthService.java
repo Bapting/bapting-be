@@ -45,14 +45,13 @@ public class AuthService {
 
     @Transactional
     public AuthTokenResponse signup(SignupRequest request) {
-        if (userRepository.existsByEmail(request.email())) {
-            throw new ApiException(ErrorCode.CONFLICT, "Email is already in use.");
+        if (userRepository.existsByStudentId(request.studentId())) {
+            throw new ApiException(ErrorCode.CONFLICT, "Student ID is already in use.");
         }
 
         User user = new User(
-                request.email(),
+                request.studentId(),
                 passwordEncoder.encode(request.password()),
-                request.nickname(),
                 UserRole.USER
         );
         userRepository.save(user);
@@ -61,11 +60,11 @@ public class AuthService {
 
     @Transactional
     public AuthTokenResponse login(LoginRequest request) {
-        User user = userRepository.findByEmail(request.email())
-                .orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED, "Invalid email or password."));
+        User user = userRepository.findByStudentId(request.studentId())
+                .orElseThrow(() -> new ApiException(ErrorCode.UNAUTHORIZED, "Invalid student ID or password."));
 
         if (!passwordEncoder.matches(request.password(), user.getPasswordHash())) {
-            throw new ApiException(ErrorCode.UNAUTHORIZED, "Invalid email or password.");
+            throw new ApiException(ErrorCode.UNAUTHORIZED, "Invalid student ID or password.");
         }
 
         return issueTokens(user);
@@ -99,7 +98,7 @@ public class AuthService {
     private AuthTokenResponse issueTokens(User user) {
         refreshTokenRepository.deleteAllByUser_Id(user.getId());
 
-        String accessToken = jwtTokenProvider.createAccessToken(user.getId(), user.getEmail());
+        String accessToken = jwtTokenProvider.createAccessToken(user.getId(), user.getStudentId());
         String refreshTokenValue = jwtTokenProvider.createRefreshToken(user.getId());
 
         LocalDateTime refreshExpiresAt = LocalDateTime.ofInstant(
@@ -113,7 +112,7 @@ public class AuthService {
                 jwtTokenProvider.getExpiration(accessToken).getEpochSecond(),
                 refreshTokenValue,
                 user.getId(),
-                user.getEmail(),
+                user.getStudentId(),
                 user.getNickname()
         );
     }

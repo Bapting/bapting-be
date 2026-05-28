@@ -5,7 +5,7 @@ public record AuthTokenResponse(
         long accessTokenExpiresAtEpochSeconds,
         String refreshToken,
         Long userId,
-        String email,
+        String studentId,
         String nickname
 ) {
 }

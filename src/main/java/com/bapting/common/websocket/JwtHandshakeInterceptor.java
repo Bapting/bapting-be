@@ -35,7 +35,7 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
         }
 
         attributes.put("userId", jwtTokenProvider.getUserId(token));
-        attributes.put("email", jwtTokenProvider.getEmail(token));
+        attributes.put("studentId", jwtTokenProvider.getStudentId(token));
         return true;
     }
 

@@ -243,7 +243,7 @@ public class MatchingService {
                 "matchId", matchId,
                 "chatRoomId", roomId,
                 "partnerUserId", second.getUser().getId(),
-                "partnerNickname", second.getUser().getNickname()
+                "partnerNickname", second.getUser().getDisplayName()
         );
 
         Map<String, Object> secondPayload = Map.of(
@@ -252,7 +252,7 @@ public class MatchingService {
                 "matchId", matchId,
                 "chatRoomId", roomId,
                 "partnerUserId", first.getUser().getId(),
-                "partnerNickname", first.getUser().getNickname()
+                "partnerNickname", first.getUser().getDisplayName()
         );
 
         realtimeService.publishMatching(first.getId(), "MATCHED", firstPayload);

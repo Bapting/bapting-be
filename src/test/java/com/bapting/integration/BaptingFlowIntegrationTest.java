@@ -38,8 +38,8 @@ class BaptingFlowIntegrationTest {
 
     @Test
     void signupMatchingChatAndReportFlowWorks() {
-        AuthTokenResponse user1 = authService.signup(new SignupRequest("user1@test.com", "Pass1234!", "user1"));
-        AuthTokenResponse user2 = authService.signup(new SignupRequest("user2@test.com", "Pass1234!", "user2"));
+        AuthTokenResponse user1 = authService.signup(new SignupRequest("20260001", "Pass1234!"));
+        AuthTokenResponse user2 = authService.signup(new SignupRequest("20260002", "Pass1234!"));
 
         LocalDateTime desiredAt = LocalDateTime.now().plusHours(1).withSecond(0).withNano(0);
 
@@ -69,7 +69,7 @@ class BaptingFlowIntegrationTest {
 
     @Test
     void relaxationSuggestionAndExpirationAreReflected() {
-        AuthTokenResponse user = authService.signup(new SignupRequest("user3@test.com", "Pass1234!", "user3"));
+        AuthTokenResponse user = authService.signup(new SignupRequest("20260003", "Pass1234!"));
 
         LocalDateTime desiredAt = LocalDateTime.now().plusHours(2).withSecond(0).withNano(0);
         MatchRequestResponse request = matchingService.createRequest(

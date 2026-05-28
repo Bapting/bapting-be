@@ -1,0 +1,17 @@
+Category,Method,Path,Request Headers,Request Body,Nullable,Response Body(data)
+Auth,POST,/api/v1/auth/signup,Content-Type: application/json,"email,password,nickname","header:Authorization=true(body-auth not used); body:email=false,password=false,nickname=false","accessToken,accessTokenExpiresAtEpochSeconds,refreshToken,userId,email,nickname"
+Auth,POST,/api/v1/auth/login,Content-Type: application/json,"email,password","header:Authorization=true; body:email=false,password=false","accessToken,accessTokenExpiresAtEpochSeconds,refreshToken,userId,email,nickname"
+Auth,POST,/api/v1/auth/refresh,Content-Type: application/json,refreshToken,"header:Authorization=true; body:refreshToken=false","accessToken,accessTokenExpiresAtEpochSeconds,refreshToken,userId,email,nickname"
+Auth,POST,/api/v1/auth/logout,Content-Type: application/json,refreshToken,"header:Authorization=true; body:refreshToken=false",null
+User,GET,/api/v1/users/me,Authorization: Bearer {token},none,"header:Authorization=false; body:none","id,email,nickname"
+User,PATCH,/api/v1/users/me,"Authorization: Bearer {token}; Content-Type: application/json",nickname,"header:Authorization=false; body:nickname=false","id,email,nickname"
+Restaurant,GET,/api/v1/restaurants,Authorization: Bearer {token},none,"header:Authorization=false; query:category=true,keyword=true,page=true,size=true","items[](id,name,category,address),page,size,total"
+Matching,POST,/api/v1/matching/requests,"Authorization: Bearer {token}; Content-Type: application/json","mode,desiredAt,category,restaurantId","header:Authorization=false; body:mode=false,desiredAt=false,category=true(DELIVERY면 false),restaurantId=true(DINING이면 false)","requestId,mode,status,timeSlot,expiresAt,relaxationSuggested,relaxed,matchId,chatRoomId"
+Matching,GET,/api/v1/matching/requests/{requestId},Authorization: Bearer {token},none,"header:Authorization=false; path:requestId=false","requestId,mode,status,timeSlot,expiresAt,relaxationSuggested,relaxed,matchId,chatRoomId"
+Matching,POST,/api/v1/matching/requests/{requestId}/relax,Authorization: Bearer {token},none,"header:Authorization=false; path:requestId=false","requestId,mode,status,timeSlot,expiresAt,relaxationSuggested,relaxed,matchId,chatRoomId"
+Matching,DELETE,/api/v1/matching/requests/{requestId},Authorization: Bearer {token},none,"header:Authorization=false; path:requestId=false",null
+Chat,GET,/api/v1/chat/rooms,Authorization: Bearer {token},none,"header:Authorization=false; body:none","rooms[](roomId,memberCount,latestMessage,latestMessageAt)"
+Chat,GET,/api/v1/chat/rooms/{roomId}/messages,Authorization: Bearer {token},none,"header:Authorization=false; path:roomId=false; query:cursor=true,size=true","items[](id,senderUserId,type,content,createdAt),nextCursor"
+Chat,POST,/api/v1/chat/rooms/{roomId}/leave,Authorization: Bearer {token},none,"header:Authorization=false; path:roomId=false",null
+Chat,POST,/api/v1/chat/rooms/{roomId}/reports,"Authorization: Bearer {token}; Content-Type: application/json","targetUserId,reason,details","header:Authorization=false; path:roomId=false; body:targetUserId=true,reason=false,details=true",null
+Realtime,WS,/ws,"Authorization: Bearer {token} OR query token={token}","inbound:eventType,requestId,roomId,payload,clientMessageId","auth:header token=true(query token 대체 가능); inbound:eventType=false,requestId=true,roomId=true,payload=true,clientMessageId=true","outbound:eventType,requestId,roomId,payload,sentAt,clientMessageId"

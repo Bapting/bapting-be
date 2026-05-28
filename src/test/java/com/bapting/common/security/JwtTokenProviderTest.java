@@ -16,11 +16,11 @@ class JwtTokenProviderTest {
 
         JwtTokenProvider provider = new JwtTokenProvider(properties);
 
-        String token = provider.createAccessToken(7L, "user@test.com");
+        String token = provider.createAccessToken(7L, "20241234");
 
         assertThat(provider.isValid(token)).isTrue();
         assertThat(provider.getUserId(token)).isEqualTo(7L);
-        assertThat(provider.getEmail(token)).isEqualTo("user@test.com");
+        assertThat(provider.getStudentId(token)).isEqualTo("20241234");
         assertThat(provider.getExpiration(token)).isNotNull();
     }
 }

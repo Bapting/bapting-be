@@ -27,7 +27,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             throws ServletException, IOException {
         String token = resolveBearerToken(request);
         if (StringUtils.hasText(token) && jwtTokenProvider.isValid(token)) {
-            AuthenticatedUser user = new AuthenticatedUser(jwtTokenProvider.getUserId(token), jwtTokenProvider.getEmail(token));
+            AuthenticatedUser user = new AuthenticatedUser(jwtTokenProvider.getUserId(token), jwtTokenProvider.getStudentId(token));
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(user, null, Collections.emptyList());
             authentication.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));

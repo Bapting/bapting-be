@@ -124,7 +124,7 @@ public class ChatService {
         chatRoomMemberRepository.save(member);
 
         ChatMessage systemMessage = chatMessageRepository.save(
-                new ChatMessage(member.getChatRoom(), null, ChatMessageType.SYSTEM, member.getUser().getNickname() + " 님이 나갔습니다.")
+                new ChatMessage(member.getChatRoom(), null, ChatMessageType.SYSTEM, member.getUser().getDisplayName() + " 님이 나갔습니다.")
         );
         return toResponse(systemMessage);
     }

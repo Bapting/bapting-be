@@ -18,12 +18,12 @@ public class JwtTokenProvider {
         this.jwtProperties = jwtProperties;
     }
 
-    public String createAccessToken(Long userId, String email) {
+    public String createAccessToken(Long userId, String studentId) {
         Instant now = Instant.now();
         Instant expiration = now.plusSeconds(jwtProperties.getAccessTokenExpirationSeconds());
         return Jwts.builder()
                 .subject(String.valueOf(userId))
-                .claim("email", email)
+                .claim("studentId", studentId)
                 .issuer(jwtProperties.getIssuer())
                 .issuedAt(Date.from(now))
                 .expiration(Date.from(expiration))
@@ -56,8 +56,8 @@ public class JwtTokenProvider {
         return Long.valueOf(parse(token).getSubject());
     }
 
-    public String getEmail(String token) {
-        return parse(token).get("email", String.class);
+    public String getStudentId(String token) {
+        return parse(token).get("studentId", String.class);
     }
 
     public Instant getExpiration(String token) {

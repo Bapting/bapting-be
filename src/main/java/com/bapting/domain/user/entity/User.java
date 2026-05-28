@@ -18,13 +18,13 @@ public class User extends BaseTimeEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 120)
-    private String email;
+    @Column(name = "student_id", nullable = false, unique = true, length = 30)
+    private String studentId;
 
     @Column(nullable = false, length = 255)
     private String passwordHash;
 
-    @Column(nullable = false, length = 40)
+    @Column(length = 40)
     private String nickname;
 
     @Enumerated(EnumType.STRING)
@@ -34,10 +34,9 @@ public class User extends BaseTimeEntity {
     protected User() {
     }
 
-    public User(String email, String passwordHash, String nickname, UserRole role) {
-        this.email = email;
+    public User(String studentId, String passwordHash, UserRole role) {
+        this.studentId = studentId;
         this.passwordHash = passwordHash;
-        this.nickname = nickname;
         this.role = role;
     }
 
@@ -45,8 +44,8 @@ public class User extends BaseTimeEntity {
         return id;
     }
 
-    public String getEmail() {
-        return email;
+    public String getStudentId() {
+        return studentId;
     }
 
     public String getPasswordHash() {
@@ -63,5 +62,12 @@ public class User extends BaseTimeEntity {
 
     public void updateNickname(String nickname) {
         this.nickname = nickname;
+    }
+
+    public String getDisplayName() {
+        if (nickname == null || nickname.isBlank()) {
+            return studentId;
+        }
+        return nickname;
     }
 }
